@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>もし、明日事故に遭うとしたら？</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --paper:#f5f4ef;
+    --ink:#171717;
+    --accent:#e5d200;
+    --poster-yellow:#fff200;
+    --line:#171717;
+    --muted:#6e6e6e;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Noto Sans JP","Yu Gothic",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    transition:background .5s ease,color .5s ease;
+}
+
+body.dark{
+    --paper:#1e1e1e;
+    --ink:#f5f4ef;
+    --line:#f5f4ef;
+    --muted:#bdbdbd;
+    background:#1e1e1e;
+    color:#f5f4ef;
+}
+
+body.black{
+    background:#121212;
+    color:#fff;
+    --ink:#fff;
+    --line:#fff;
+    --paper:#121212;
+    --muted:#bdbdbd;
+}
+
+.hidden{
+    display:none !important;
+}
+
+.screen{
+    min-height:100svh;
+    padding:28px 7vw 60px;
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.wrap{
+    width:min(920px,100%);
+    margin:auto;
+}
+
+/* 共通の細い情報 */
+.topline{
+    position:absolute;
+    top:25px;
+    left:7vw;
+    right:7vw;
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    letter-spacing:.12em;
+    color:var(--muted);
+    text-transform:uppercase;
+}
+
+body.dark .topline,
+body.black .topline{
+    color:#bdbdbd;
+}
+
+body.dark .step,
+body.black .step,
+body.dark .label,
+body.black .label,
+body.dark .choice-detail,
+body.black .choice-detail{
+    color:#bdbdbd;
+}
+
+.step{
+    font-size:12px;
+    letter-spacing:.18em;
+    margin-bottom:38px;
+    color:var(--muted);
+}
+
+.step span{
+    color:#b5a600;
+    font-weight:700;
+}
+
+body.dark .step span,
+body.black .step span{
+    color:var(--poster-yellow);
+}
+
+h1,h2{
+    font-weight:800;
+    letter-spacing:-.04em;
+}
+
+button{
+    font:inherit;
+    border:0;
+    cursor:pointer;
+}
+
+/* INTRO */
+#intro{
+    text-align:left;
+    overflow:hidden;
+}
+
+.intro-mark{
+    width:54px;
+    height:8px;
+    background:var(--poster-yellow);
+    margin-bottom:42px;
+}
+
+.intro-small{
+    font-size:13px;
+    letter-spacing:.12em;
+    margin-bottom:20px;
+    color:#b5a600;
+    font-weight:700;
+}
+
+.intro-title{
+    font-size:clamp(44px,8.5vw,104px);
+    line-height:1.08;
+    margin-bottom:42px;
+}
+
+.intro-title em{
+    color:#b5a600;
+    font-style:normal;
+}
+
+.intro-copy{
+    max-width:540px;
+    font-size:16px;
+    margin-bottom:55px;
+}
+
+.start{
+    background:var(--ink);
+    color:var(--paper);
+    padding:17px 34px;
+    border:1px solid var(--ink);
+    transition:.25s;
+}
+
+.start:hover{
+    background:var(--poster-yellow);
+    border-color:var(--poster-yellow);
+    color:#171717;
+}
+
+/* PROFILE */
+.profile-title{
+    font-size:clamp(36px,6vw,68px);
+    line-height:1.15;
+    margin-bottom:48px;
+}
+
+.profile-grid{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.profile-item{
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.profile-item:nth-child(odd){
+    padding-right:35px;
+    border-right:1px solid var(--line);
+}
+
+.profile-item:nth-child(even){
+    padding-left:35px;
+}
+
+.profile-item:nth-last-child(-n+2){
+    border-bottom:0;
+}
+
+.label{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.value{
+    font-size:clamp(23px,3vw,34px);
+    font-weight:700;
+}
+
+.next{
+    display:inline-flex;
+    align-items:center;
+    gap:25px;
+    margin-top:45px;
+    padding:0 0 7px;
+    background:none;
+    color:var(--ink);
+    border-bottom:2px solid var(--ink);
+    font-weight:700;
+}
+
+.next::after{
+    content:"→";
+    font-size:23px;
+    transition:.2s;
+}
+
+.next:hover{
+    color:#9c8f00;
+    border-color:#9c8f00;
+}
+
+body.dark .next:hover,
+body.black .next:hover{
+    color:var(--poster-yellow);
+    border-color:var(--poster-yellow);
+}
+
+.next:hover::after{
+    transform:translateX(7px);
+}
+
+/* EVENT */
+#eventScreen{
+    text-align:left;
+}
+
+.event-word{
+    font-size:clamp(72px,16vw,180px);
+    line-height:.9;
+    letter-spacing:-.08em;
+    margin:25px 0 35px;
+    color:var(--poster-yellow);
+}
+
+.event-word::before{
+    content:"ある日、";
+    display:block;
+    font-size:16px;
+    letter-spacing:.08em;
+    line-height:1;
+    color:#fff;
+    margin-bottom:24px;
+}
+
+.event-copy{
+    border-left:4px solid var(--poster-yellow);
+    padding-left:20px;
+    max-width:560px;
+    margin-bottom:48px;
+}
+
+
+/* SURPRISE EVENT */
+.surprise-card{
+    width:min(520px,100%);
+    margin:0 auto 28px;
+    padding:24px;
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:18px;
+    background:#222;
+    box-shadow:0 18px 55px rgba(0,0,0,.25);
+}
+.surprise-status{font-size:11px;letter-spacing:.14em;color:#fff76b;margin-bottom:14px;}
+.surprise-row{display:flex;gap:14px;align-items:center;margin-bottom:16px;}
+.surprise-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#fff200;color:#171717;font-size:24px;font-weight:800;flex-shrink:0;}
+.surprise-title{font-size:20px;font-weight:800;line-height:1.4;}
+.surprise-copy{font-size:14px;color:#d0d0d0;}
+.surprise-cost{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #555;padding-top:15px;margin-top:18px;font-weight:700;}
+.surprise-cost strong{color:#fff76b;font-size:23px;}
+.personal-result{margin:28px 0;padding:22px;border:1px solid var(--line);text-align:left;}
+.personal-result h3{font-size:13px;letter-spacing:.12em;color:#b5a600;margin-bottom:12px;}
+.personal-result p{font-size:14px;margin:8px 0;white-space:pre-line;}
+.personal-result strong{font-weight:800;}
+
+/* MONEY */
+.money-title{
+    font-size:clamp(35px,6vw,65px);
+    line-height:1.2;
+    margin-bottom:50px;
+}
+
+.money-box{
+    border-top:2px solid var(--line);
+    border-bottom:2px solid var(--line);
+    padding:28px 0 24px;
+    margin-bottom:28px;
+}
+
+.money-label{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.money{
+    font-size:clamp(58px,11vw,105px);
+    font-weight:800;
+    letter-spacing:-.05em;
+    line-height:1.05;
+    color:var(--poster-yellow);
+}
+
+.money-change{
+    min-height:30px;
+    margin-top:13px;
+    font-size:14px;
+}
+
+.money.minus{
+    animation:money .38s ease;
+}
+
+@keyframes money{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-8px)}
+    50%{transform:translateX(8px)}
+    75%{transform:translateX(-4px)}
+    100%{transform:translateX(0)}
+}
+
+.note{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:35px;
+}
+
+/* CHOICE */
+.choice-title{
+    font-size:clamp(35px,6vw,65px);
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.choice-lead{
+    margin-bottom:45px;
+}
+
+.choices{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.choice{
+    background:transparent;
+    color:var(--ink);
+    text-align:left;
+    padding:30px 25px 32px 0;
+    transition:.25s;
+}
+
+.choice + .choice{
+    border-left:1px solid var(--line);
+    padding-left:25px;
+}
+
+.choice-number{
+    font-size:12px;
+    color:#b5a600;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+body.dark .choice-number,
+body.black .choice-number{
+    color:var(--poster-yellow);
+}
+
+.choice-name{
+    font-size:clamp(20px,3vw,30px);
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.choice-detail{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.choice:hover{
+    color:#9c8f00;
+    transform:translateY(-3px);
+}
+
+body.dark .choice:hover,
+body.black .choice:hover{
+    color:var(--poster-yellow);
+}
+
+/* RESULT */
+.result-kicker{
+    color:#b5a600;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+body.dark .result-kicker,
+body.black .result-kicker{
+    color:var(--poster-yellow);
+}
+
+.result-title{
+    font-size:clamp(38px,7vw,76px);
+    line-height:1.15;
+    margin-bottom:48px;
+}
+
+.result-money{
+    font-size:clamp(65px,13vw,130px);
+    line-height:1;
+    font-weight:800;
+    letter-spacing:-.06em;
+    padding-bottom:28px;
+    border-bottom:2px solid var(--line);
+    margin-bottom:28px;
+    color:#b5a600;
+}
+
+body.black .result-money{
+    color:var(--poster-yellow);
+}
+
+.result-message{
+    white-space:pre-line;
+    max-width:600px;
+    margin-bottom:42px;
+}
+
+/* LAST */
+#endingScreen{
+    text-align:left;
+}
+
+.last-mark{
+    font-size:12px;
+    letter-spacing:.2em;
+    color:#b5a600;
+    font-weight:700;
+    margin-bottom:35px;
+}
+
+.last-title{
+    font-size:clamp(40px,7vw,76px);
+    line-height:1.2;
+    margin-bottom:45px;
+}
+
+.last-title .accent{
+    color:#b5a600;
+}
+
+.last-copy{
+    max-width:620px;
+    font-size:16px;
+}
+
+.last-copy p{
+    margin-bottom:24px;
+}
+
+.last-final{
+    margin-top:55px;
+    padding-top:25px;
+    border-top:1px solid var(--line);
+    font-weight:800;
+    font-size:20px;
+}
+
+
+/* STORY / QUIZ additions */
+.story-options{display:grid;gap:12px;margin:30px 0}
+.story-option{width:100%;text-align:left;padding:20px 22px;background:transparent;color:var(--ink);border:1px solid var(--line);transition:.2s}
+.story-option:hover{background:var(--poster-yellow);color:#171717;border-color:var(--poster-yellow);transform:translateY(-2px)}
+.story-option strong{display:block;font-size:18px;margin-bottom:5px}
+.story-option span,.quiz-option span{font-size:13px;opacity:.85}
+.story-feedback{border-left:4px solid var(--poster-yellow);padding:18px 20px;margin:25px 0;max-width:650px}
+
+/* MOBILE */
+@media(max-width:600px){
+    .screen{
+        padding:70px 24px 45px;
+        align-items:flex-start;
+    }
+
+    .topline{
+        left:24px;
+        right:24px;
+        top:22px;
+    }
+
+    .intro-title{
+        font-size:50px;
+    }
+
+    .intro-copy{
+        font-size:15px;
+    }
+
+    .profile-grid,
+    .choices{
+        grid-template-columns:1fr;
+    }
+
+    .profile-item,
+    .profile-item:nth-child(odd),
+    .profile-item:nth-child(even){
+        padding:18px 0;
+        border-right:0;
+        border-bottom:1px solid var(--line);
+    }
+
+    .profile-item:last-child{
+        border-bottom:0;
+    }
+
+    .choice + .choice{
+        border-left:0;
+        border-top:1px solid var(--line);
+        padding-left:0;
+    }
+
+    .choice{
+        padding:25px 0;
+    }
+
+    .event-word{
+        font-size:88px;
+        margin-top:55px;
+    }
+}
+
+/* ソコスト素材のイラスト */
+.scene-illust{
+  display:block; width:min(100%,340px); max-height:260px; object-fit:contain;
+  margin:18px auto 28px;
+}
+.scene-illust.wide{width:min(100%,430px);max-height:220px}
+.illustration-row{display:flex;align-items:center;justify-content:center;gap:28px;margin:12px 0 28px}
+.illustration-row img{width:min(42%,220px);max-height:210px;object-fit:contain}
+.story-option{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.story-option .story-text{flex:1}
+.story-option img{width:100px;height:112px;object-fit:contain;flex-shrink:0}
+.event-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.event-layout .scene-illust{width:100%;max-height:300px;margin:0}
+.money-illustration{float:right;width:150px;height:150px;object-fit:contain;margin:0 0 12px 22px}
+.image-credit{font-size:10px;color:var(--muted);margin-top:24px;line-height:1.7}
+.image-credit a{color:inherit;text-decoration:underline}
+body.black .image-credit{color:#aaa}
+@media(max-width:600px){
+ .illustration-row{gap:10px}
+ .illustration-row img{width:44%;max-height:150px}
+ .story-option img{width:78px;height:90px}
+ .event-layout{grid-template-columns:1fr}
+ .event-layout .scene-illust{width:min(100%,240px);max-height:180px;order:-1}
+ .money-illustration{width:105px;height:105px}
+}
+
+
+.profile-hero{display:flex;align-items:center;gap:22px;margin:24px 0 30px;padding:18px 22px;background:#eeece7;border-radius:8px}
+.profile-hero img{width:145px;height:170px;object-fit:contain;flex-shrink:0}
+.profile-hero p{font-size:15px;line-height:1.8;margin:0}
+.daily-choice-visual{display:flex;align-items:center;gap:18px;margin:22px 0;padding:18px;background:rgba(255,242,0,.12);border:1px solid var(--line)}
+.daily-choice-visual .daily-symbol{font-size:42px;line-height:1;min-width:58px;text-align:center}
+.daily-choice-visual p{margin:0;font-size:14px;line-height:1.8}
+.daily-choice-option{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.daily-choice-option .story-text{flex:1}
+.daily-choice-option .daily-cost{font-size:13px;white-space:nowrap;opacity:.85}
+.daily-progress{font-size:12px;letter-spacing:.12em;opacity:.65;margin:0 0 12px}
+@media(max-width:600px){
+ .profile-hero{gap:12px;padding:14px}
+ .profile-hero img{width:105px;height:130px}
+ .profile-hero p{font-size:13px}
+ .daily-choice-option{align-items:flex-start;flex-direction:column;gap:7px}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section id="intro" class="screen">
+    <div class="topline">
+        <span>WHAT IF? / あなたならどうする？</span>
+        <span>01</span>
+    </div>
+
+    <div class="wrap">
+        <div class="intro-mark"></div>
+        <div class="intro-small">What If? — あなたならどうする？</div>
+
+        <h1 class="intro-title">
+            もし、<br>
+            <em>明日事故に</em><br>
+            遭うとしたら？
+        </h1>
+
+        <p class="intro-copy">
+            いつも通りの移動や外出が、一瞬の不注意や巻き込まれ事故で一変したとしたら。<br>
+            そのとき、自分の生活とお金に何が起こるのかを体験してみてください。
+        </p>
+
+        <button class="start" onclick="startExperience()">体験をはじめる　→</button>
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profileScreen" class="screen hidden">
+    <div class="topline">
+        <span>あなたの生活</span>
+        <span>02</span>
+    </div>
+
+    <div class="wrap">
+        <div class="step"><span>STEP 01</span>　生活</div>
+
+        <h2 class="profile-title">
+            まずは、<br>
+            いつもの生活から
+        </h2>
+
+        <div class="profile-hero">
+            <img src="https://soco-st.com/wp-content/themes/socost/upload/7767_paint.png"
+                 alt="ビジネスバッグを持って働き始めた新社会人の男女">
+            <p>通勤や休日の外出が増えた、社会人1年目。<br>「自分は安全運転・気をつけているから大丈夫」と、事故への備えはまだ後回し。</p>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <div class="label">年齢</div>
+                <div class="value">23歳</div>
+            </div>
+            <div class="profile-item">
+                <div class="label">職業</div>
+                <div class="value">新社会人</div>
+            </div>
+            <div class="profile-item">
+                <div class="label">月収</div>
+                <div class="value">¥240,000</div>
+            </div>
+            <div class="profile-item">
+                <div class="label">貯金</div>
+                <div class="value">¥300,000</div>
+            </div>
+        </div>
+
+        <button class="next" onclick="startEvent()">この生活を始める</button>
+    </div>
+</section>
+
+
+<!-- STORY CHOICE -->
+<section id="storyScreen" class="screen hidden">
+  <div class="topline"><span>あなたの物語</span><span>03</span></div>
+  <div class="wrap">
+    <div class="step"><span>STORY 01</span>　休日の予定</div>
+    <h2 class="choice-title">週末の連休、<br>どうやって出かける？</h2>
+    <p class="choice-lead">友人から「少し遠くまでドライブに行かない？」と誘われた週末。<br>あなたならどうする？</p>
+    <div class="story-options">
+      <button class="story-option" onclick="chooseStory('drive')">
+        <span class="story-text"><strong>01　レンタカーや車で遠出する</strong><span>久しぶりに運転して、遠方の観光地まで出かける</span></span>
+        <img src="https://soco-st.com/wp-content/themes/socost/upload/23421_paint.png" alt="キャリーケースを持って出かける旅行者">
+      </button>
+      <button class="story-option" onclick="chooseStory('local')">
+        <span class="story-text"><strong>02　近場を自転車や徒歩で過ごす</strong><span>遠出は控えて、近所の買い物や散歩でのんびり過ごす</span></span>
+        <img src="https://soco-st.com/wp-content/themes/socost/upload/8202_paint.png" alt="財布を持って買い物に出かける男性">
+      </button>
+    </div>
+    <p class="note">※どちらが正解というわけではありません。</p>
+  </div>
+</section>
+
+<!-- DAILY CHOICES -->
+<section id="dailyChoiceScreen" class="screen hidden">
+  <div class="topline"><span>日常の選択</span><span id="dailyTopCount">04</span></div>
+  <div class="wrap">
+    <div class="step"><span id="dailyStepLabel">STORY 02</span>　移動と安全の選択</div>
+    <p id="dailyProgress" class="daily-progress">DAILY CHOICE 1 / 4</p>
+    <h2 id="dailyTitle" class="choice-title">移動中の過ごし方。</h2>
+    <p id="dailyLead" class="choice-lead">毎日の移動。あなたならどうする？</p>
+    <div class="daily-choice-visual">
+      <div id="dailySymbol" class="daily-symbol">🚦</div>
+      <p id="dailySceneText">いつもの道にも、思わぬ接触や事故のきっかけが潜んでいます。</p>
+    </div>
+    <div id="dailyOptions" class="story-options"></div>
+    <p class="note">※選択によって体験内の出来事と支出が変わります。金額はシミュレーション用の仮定です。</p>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section id="eventScreen" class="screen hidden">
+    <div class="topline">
+        <span>突然の出来事</span>
+        <span>08</span>
+    </div>
+
+    <div class="wrap">
+        <div class="step"><span>STEP 02</span>　もしもの瞬間</div>
+
+        <div class="event-layout">
+          <div>
+            <div class="event-word">事故</div>
+            <p class="event-copy">
+                交差点での不意の衝突。<br>
+                どれほど気をつけていても、一瞬の出来事で日常が止まってしまいます。
+            </p>
+          </div>
+          <img class="scene-illust" src="https://soco-st.com/wp-content/themes/socost/upload/26991_paint.png" alt="事故後の検査を受ける人">
+        </div>
+
+        <button class="next" onclick="showSurprise()">事故直後の通知を確認する</button>
+    </div>
+</section>
+
+<!-- SURPRISE EVENT -->
+<section id="surpriseScreen" class="screen hidden">
+  <div class="topline"><span>予想外の出費</span><span>09</span></div>
+  <div class="wrap">
+    <div class="step"><span>INTERRUPTION</span>　事故後の現実</div>
+    <h2 id="surpriseTitle" class="choice-title">予定になかった<br>出費が発生。</h2>
+    <p id="surpriseLead" class="choice-lead">状況によって、直面する支払い内容が変わります。</p>
+    <div class="surprise-card">
+      <div class="surprise-status">● 事故に伴う緊急請求</div>
+      <div class="surprise-row">
+        <div class="surprise-icon">!</div>
+        <div id="surpriseNoticeTitle" class="surprise-title">車両修理費・免責自己負担金</div>
+      </div>
+      <p id="surpriseCopy" class="surprise-copy">今月の予定にはなかった修理費や賠償関連の支払いが必要です。</p>
+      <div class="surprise-cost"><span id="surpriseCostLabel">今回の出費（体験上の想定）</span><strong id="surpriseCost">− ¥40,000</strong></div>
+    </div>
+    <p id="surpriseNote" class="note">事故は自分のケガだけでなく、相手方や車両・持ち物への対応費用も同時に発生します。</p>
+    <button class="next" onclick="showCost()">貯金への影響を見てみる</button>
+  </div>
+</section>
+
+<!-- MONEY -->
+<section id="moneyScreen" class="screen hidden">
+    <div class="topline">
+        <span>お金の変化</span>
+        <span>10</span>
+    </div>
+
+    <div class="wrap">
+        <div class="step"><span>STEP 03</span>　お金</div>
+
+        <h2 class="money-title">
+            もしものとき、<br>
+            お金はどうなる？
+        </h2>
+
+        <img class="money-illustration" src="https://soco-st.com/wp-content/themes/socost/upload/8241_paint.png" alt="財布の中身を確認して悩む人">
+        <div class="money-box">
+            <div class="money-label">今の貯金</div>
+            <div id="money" class="money">¥300,000</div>
+            <div id="costText" class="money-change">ここから、事故に伴う支出が発生します。</div>
+        </div>
+
+        <p class="note">
+            ※金額は体験用の仮定です。外出費・日常の選択に伴う費用・修理や賠償の自己負担・治療や通院費・休業による収入減を簡略化しており、実際の損害額や保険金を示すものではありません。
+        </p>
+
+        <button class="next" onclick="nextCost()">次へ進む</button>
+    </div>
+</section>
+
+<!-- CHOICE -->
+<section id="choiceScreen" class="screen hidden">
+    <div class="topline">
+        <span>あなたの選択</span>
+        <span>11</span>
+    </div>
+
+    <div class="wrap">
+        <div class="step"><span>STEP 04</span>　選択</div>
+
+        <h2 class="choice-title">
+            ここで、<br>
+            あなたならどうする？
+        </h2>
+
+        <p class="choice-lead">
+            もしもの事故が起こったとき、<br>
+            生活への影響はどう変わるでしょう。
+        </p>
+
+        <div class="choices">
+            <button class="choice" onclick="chooseInsurance(true)">
+                <div class="choice-number">01</div>
+                <div class="choice-name">自動車・傷害保険に入っている</div>
+                <div class="choice-detail">治療費・修理や賠償の補償を受け取る</div>
+            </button>
+
+            <button class="choice" onclick="chooseInsurance(false)">
+                <div class="choice-number">02</div>
+                <div class="choice-name">任意の保険に入っていない</div>
+                <div class="choice-detail">自賠責の枠を超える分を貯金から支払う</div>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- RESULT -->
+<section id="resultScreen" class="screen hidden">
+    <div class="topline">
+        <span>体験の結果</span>
+        <span>12</span>
+    </div>
+
+    <div class="wrap">
+        <div class="step"><span>RESULT</span>　変化</div>
+
+        <div class="result-kicker">あなたの生活に起きた変化</div>
+        <div class="illustration-row">
+          <img src="https://soco-st.com/wp-content/themes/socost/upload/26998_paint.png" alt="病院で検査を受ける人">
+          <img src="https://soco-st.com/wp-content/themes/socost/upload/8241_paint.png" alt="予想外の出費に困る人">
+        </div>
+
+        <h2 class="result-title">
+            残ったお金は
+        </h2>
+
+        <div id="resultMoney" class="result-money">¥200,000</div>
+
+        <p id="resultMessage" class="result-message"></p>
+
+        <button class="next" onclick="showEnding()">もう少し考えてみる</button>
+    </div>
+</section>
+
+<!-- ENDING -->
+<section id="endingScreen" class="screen hidden">
+    <div class="topline">
+        <span>最後に</span>
+        <span>13</span>
+    </div>
+
+    <div class="wrap">
+        <div class="last-mark">WHAT IF? — LAST</div>
+
+        <h2 class="last-title">
+            大切なのは、<br>
+            <span class="accent">「他人事」</span>ではなく<br>
+            「自分ごと」にすること。
+        </h2>
+
+        <div id="personalResult" class="personal-result">
+            <h3>YOUR EXPERIENCE / 今回の振り返り</h3>
+            <p id="reflectionChoice"></p>
+            <p id="reflectionMoney"></p>
+        </div>
+
+        <div class="last-copy">
+            <p>
+                「自分は運転に気をつけているから」「車に乗らないから」と、事故への備えを先送りにしていませんか？
+            </p>
+            <p>
+                自転車の接触事故や歩行中の巻き込まれ事故など、誰にでも突然起こり得るリスクがあります。まずは自分の暮らしにどんなリスクと選択肢があるのかを知ることから。
+            </p>
+            <p>
+                もし、明日事故に遭うとしたら？ あなたならどうしますか。
+            </p>
+
+            <div class="last-final">
+                知ったうえで、自分と相手を守る選択をする。
+            </div>
+
+            <button class="next" onclick="restartExperience()">選択をやり直す</button>
+            <p class="image-credit">イラスト素材：<a href="https://soco-st.com/7767" target="_blank" rel="noopener">新入社員・新社会人</a> ／ <a href="https://soco-st.com/23421" target="_blank" rel="noopener">キャリーケースを持つ旅行者</a> ／ <a href="https://soco-st.com/8202" target="_blank" rel="noopener">財布をもつ男性</a> ／ <a href="https://soco-st.com/26991" target="_blank" rel="noopener">MRI検査を受ける人</a> ／ <a href="https://soco-st.com/8241" target="_blank" rel="noopener">財布の中身を気にする人</a> ／ <a href="https://soco-st.com/26998" target="_blank" rel="noopener">胸部レントゲン検査を受ける人</a>（ソコスト）</p>
+        </div>
+    </div>
+</section>
+
+<script>
+const screens = [
+    "intro",
+    "profileScreen",
+    "storyScreen",
+    "dailyChoiceScreen",
+    "eventScreen",
+    "surpriseScreen",
+    "moneyScreen",
+    "choiceScreen",
+    "resultScreen",
+    "endingScreen"
+];
+
+function showScreen(id){
+    screens.forEach(function(screen){
+        document.getElementById(screen).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function startExperience(){
+    storyChoice = "drive";
+    insuranceChoice = null;
+    dailyChoiceIndex = 0;
+    dailyExtraExpenses = 0;
+    dailyChoiceRecords = [];
+    document.body.style.background = "";
+    document.body.classList.remove("dark","black");
+    showScreen("profileScreen");
+}
+
+function restartExperience(){
+    storyChoice = "drive";
+    money = 300000;
+    costStep = 0;
+    startingMoney = 300000;
+    insuranceChoice = null;
+    finalMoney = 0;
+    dailyChoiceIndex = 0;
+    dailyExtraExpenses = 0;
+    dailyChoiceRecords = [];
+    branchExpense = carRepairCost;
+    branchExpenseLabel = "車両修理・レッカー代（自己負担分）";
+    document.body.style.background = "";
+    document.body.classList.remove("dark", "black");
+    updateMoney();
+    showScreen("intro");
+}
+
+function startEvent(){
+    document.body.classList.remove("dark", "black");
+    document.body.style.background = "";
+    showScreen("storyScreen");
+}
+
+let storyChoice = "drive";
+let money = 300000;
+let costStep = 0;
+let startingMoney = 300000;
+let insuranceChoice = null;
+let finalMoney = 0;
+const driveTripCost = 20000;
+const bicycleDamageCost = 25000;
+const carRepairCost = 45000;
+let branchExpense = carRepairCost;
+let branchExpenseLabel = "車両修理・レッカー代（自己負担分）";
+const medicalTreatmentCost = 100000;
+const incomeLoss = 50000;
+
+const assumedInsuranceBenefit = 100000;
+
+// 事故・安全にまつわる4つの日常シーン
+const dailyScenes = [
+  {
+    title:"雨の日の通勤手段。",
+    lead:"朝から雨が降っている日。どうやって移動する？",
+    symbol:"☔",
+    scene:"雨天時は視界が悪く路面も滑りやすいため、いつも以上に事故のリスクが高まります。",
+    options:[
+      {title:"時間に余裕を持って電車やバスを使う",detail:"急がず公共交通機関で移動する。",cost:4000,result:"交通費はかかりましたが、無理な移動を避けられました。"},
+      {title:"急いで自転車や車で向かう",detail:"遅刻しそうなので、スピードを出して急ぐ。",cost:18000,result:"スリップして転倒・接触。持ち物の破損や修理費が発生した想定です。"}
+    ]
+  },
+  {
+    title:"歩きスマホ・ながら運転の意識。",
+    lead:"移動中にメッセージの通知が来た。どうする？",
+    symbol:"📱",
+    scene:"わずか数秒のよそ見でも、交差点や人混みでは大きな事故につながります。",
+    options:[
+      {title:"立ち止まって安全な場所で確認する",detail:"移動中は画面を見ないルールを徹底する。",cost:0,result:"安全確認を徹底。ヒヤリハットを防げました。"},
+      {title:"移動しながら片手で返信する",detail:"急ぎの連絡なので、歩きながら・信号待ちで確認する。",cost:15000,result:"前方不注意で歩行者や自転車と接触。相手方への賠償・治療費の一部が発生した想定です。"}
+    ]
+  },
+  {
+    title:"自転車・車両のメンテナンス。",
+    lead:"ブレーキやタイヤ、ライトの点検はしている？",
+    symbol:"🚲",
+    scene:"整備不良は「止まりたいときに止まれない」原因になります。",
+    options:[
+      {title:"定期的に点検・整備をしている",detail:"ブレーキやライトを点検し、ヘルメットも着用する。",cost:4000,result:"点検・整備を実施。万が一の衝撃やトラブルを軽減できました。"},
+      {title:"乗れるのでそのままにしている",detail:"忙しくて点検する時間がなく、購入時のまま乗っている。",cost:12000,result:"ブレーキの効きが悪く接触事故に。修理・整備費用がかかった想定です。"}
+    ]
+  },
+  {
+    title:"夜の帰り道。",
+    lead:"残業で遅くなった夜道。どうやって帰る？",
+    symbol:"🌙",
+    scene:"疲労がたまっている時間帯は判断力が鈍り、見落としが増えます。",
+    options:[
+      {title:"明るい大通りを選んで慎重に帰る",detail:"遠回りでも見通しの良いルートを通る。",cost:2000,result:"安全なルートを選択。無事に帰宅できました。"},
+      {title:"疲れていて早く帰りたいので近道をする",detail:"街灯の少ない狭い道や抜け道を急いで通る。",cost:10000,result:"暗がりで段差や車両と接触。通院や持ち物修理の費用がかかった想定です。"}
+    ]
+  }
+];
+let dailyChoiceIndex = 0;
+let dailyExtraExpenses = 0;
+let dailyChoiceRecords = [];
+
+
+function chooseStory(choice){
+    storyChoice = choice;
+    const word = document.querySelector("#eventScreen .event-word");
+    const copy = document.querySelector("#eventScreen .event-copy");
+    const surpriseTitle = document.getElementById("surpriseTitle");
+    const surpriseLead = document.getElementById("surpriseLead");
+    const noticeTitle = document.getElementById("surpriseNoticeTitle");
+    const surpriseCopy = document.getElementById("surpriseCopy");
+    const costLabel = document.getElementById("surpriseCostLabel");
+    const surpriseCost = document.getElementById("surpriseCost");
+    const surpriseNote = document.getElementById("surpriseNote");
+    if(choice === "drive"){
+        word.innerText = "事故";
+        copy.innerHTML = "ドライブに出かけた帰り道、交差点で別の車と衝突事故が発生。<br>車は大破し、救急搬送と治療が必要になってしまいました。";
+        branchExpense = carRepairCost;
+        branchExpenseLabel = "車両修理・レッカー代（自己負担分）";
+        surpriseTitle.innerHTML = "車の修理と賠償の<br>請求が届いた。";
+        surpriseLead.innerText = "車両の損傷が大きく、高額な修理費とレッカー代が発生。";
+        noticeTitle.innerText = "車両修理・レッカー費用のお知らせ";
+        surpriseCopy.innerText = "予定していなかった車両関連の自己負担金がかかります。";
+        costLabel.innerText = "修理・レッカー代（体験上の想定）";
+        surpriseCost.innerText = "− ¥45,000";
+        surpriseNote.innerText = "お出かけの出費に加え、事故による車両修理の自己負担が重なりました。";
+    }else{
+        word.innerText = "事故";
+        copy.innerHTML = "遠出を控えて近所を移動していたあなた。しかし横断歩道付近で車と接触する事故に巻き込まれてしまいます。<br>車に乗っていなくても、突然の事故は起こります。";
+        branchExpense = bicycleDamageCost;
+        branchExpenseLabel = "自転車・所持品の破損買い替え費用";
+        surpriseTitle.innerHTML = "持ち物や自転車が<br>壊れてしまった。";
+        surpriseLead.innerText = "衝撃で自転車やスマートフォンが破損し、買い替えが必要に。";
+        noticeTitle.innerText = "破損品の修理・買い替え費用";
+        surpriseCopy.innerText = "日常の移動手段や連絡手段をすぐに直す必要があります。";
+        costLabel.innerText = "買い替え費用（体験上の想定）";
+        surpriseCost.innerText = "− ¥25,000";
+        surpriseNote.innerText = "車に乗っていなくても、歩行中や自転車の事故で予想外の出費は起こります。";
+    }
+    document.body.classList.remove("dark", "black");
+    document.body.style.background = "";
+    dailyChoiceIndex = 0;
+    dailyExtraExpenses = 0;
+    dailyChoiceRecords = [];
+    renderDailyChoice();
+    showScreen("dailyChoiceScreen");
+}
+
+function renderDailyChoice(){
+    const scene = dailyScenes[dailyChoiceIndex];
+    document.getElementById("dailyTitle").innerText = scene.title;
+    document.getElementById("dailyLead").innerText = scene.lead;
+    document.getElementById("dailySymbol").innerText = scene.symbol;
+    document.getElementById("dailySceneText").innerText = scene.scene;
+    document.getElementById("dailyProgress").innerText =
+        "DAILY CHOICE " + (dailyChoiceIndex + 1) + " / " + dailyScenes.length;
+    document.getElementById("dailyStepLabel").innerText =
+        "STORY 0" + (dailyChoiceIndex + 2);
+    document.getElementById("dailyTopCount").innerText =
+        String(dailyChoiceIndex + 4).padStart(2,"0");
+    const options = document.getElementById("dailyOptions");
+    options.innerHTML = "";
+    scene.options.forEach(function(option,index){
+        const button = document.createElement("button");
+        button.className = "story-option daily-choice-option";
+        button.innerHTML =
+          '<span class="story-text"><strong>0' + (index+1) + '　' + option.title +
+          '</strong><span>' + option.detail + '</span></span>' +
+          '<span class="daily-cost">想定支出 − ¥' + option.cost.toLocaleString() + '</span>';
+        button.addEventListener("click",function(){ chooseDailyOption(index); });
+        options.appendChild(button);
+    });
+}
+
+function chooseDailyOption(optionIndex){
+    const scene = dailyScenes[dailyChoiceIndex];
+    const option = scene.options[optionIndex];
+    dailyExtraExpenses += option.cost;
+    dailyChoiceRecords.push({
+        scene:scene.title,
+        choice:option.title,
+        result:option.result,
+        cost:option.cost
+    });
+    dailyChoiceIndex++;
+    if(dailyChoiceIndex < dailyScenes.length){
+        renderDailyChoice();
+        showScreen("dailyChoiceScreen");
+    }else{
+        document.body.classList.remove("dark");
+        document.body.classList.add("black");
+        document.body.style.background = "";
+        showScreen("eventScreen");
+        document.querySelector("#eventScreen .event-copy").innerHTML =
+          "いつものように移動していたある日、突然の交通事故に遭うことに。<br>一瞬の出来事で、治療や手続きに追われる日々が始まります。";
+    }
+}
+
+function showSurprise(){
+    document.body.classList.remove("dark");
+    document.body.classList.add("black");
+    showScreen("surpriseScreen");
+}
+
+function showCost(){
+    document.body.classList.remove("dark");
+    document.body.classList.add("black");
+    startingMoney = storyChoice === "drive" ? 300000 - driveTripCost : 300000;
+    money = startingMoney;
+    costStep = 0;
+    updateMoney();
+    document.getElementById("costText").innerText = storyChoice === "drive"
+      ? "週末のドライブ費用で ¥20,000 を使いました。ここから事故に伴う支出が発生します。"
+      : "近場で過ごしたため貯金は ¥300,000 のまま。ここから事故に伴う支出が発生します。";
+    showScreen("moneyScreen");
+}
+
+function nextCost(){
+    const moneyElement = document.getElementById("money");
+    const costText = document.getElementById("costText");
+    if(costStep === 0){
+        money -= branchExpense;
+        costText.innerText = branchExpenseLabel + "（体験上の想定）　− ¥" + branchExpense.toLocaleString();
+        costStep++;
+    }else if(costStep === 1){
+        money -= dailyExtraExpenses;
+        costText.innerText = "日常の4つの選択で発生した支出（体験上の想定）　− ¥" + dailyExtraExpenses.toLocaleString();
+        costStep++;
+    }else if(costStep === 2){
+        money -= medicalTreatmentCost;
+        costText.innerText = "ケガの治療・通院・リハビリ費（体験上の想定）　− ¥100,000";
+        costStep++;
+    }else if(costStep === 3){
+        money -= incomeLoss;
+        costText.innerText = "通院や療養で仕事を休んだことによる収入減（想定）　− ¥50,000";
+        costStep++;
+    }else{
+        showScreen("choiceScreen");
+        return;
+    }
+    updateMoney();
+    moneyElement.classList.remove("minus");
+    void moneyElement.offsetWidth;
+    moneyElement.classList.add("minus");
+}
+
+function updateMoney(){
+    document.getElementById("money").innerText =
+        "¥" + money.toLocaleString();
+}
+
+function chooseInsurance(hasInsurance){
+    insuranceChoice = hasInsurance;
+    finalMoney = money + (hasInsurance ? assumedInsuranceBenefit : 0);
+    if(hasInsurance){
+        document.body.classList.remove("dark","black");
+        document.body.style.background = "#f5f4ef";
+        document.getElementById("resultMoney").innerText = "¥" + finalMoney.toLocaleString();
+        document.getElementById("resultMessage").innerText =
+            "今回のシミュレーションでは、自動車保険・傷害保険（自転車保険等）の補償を想定し、貯金へのダメージを抑えられました。実際の支払額や補償範囲は契約内容・過失割合によって異なります。";
+    }else{
+        document.body.classList.remove("dark");
+        document.body.classList.add("black");
+        document.body.style.background = "#121212";
+        document.getElementById("resultMoney").innerText = "¥" + finalMoney.toLocaleString();
+        document.getElementById("resultMessage").innerText =
+            "今回は任意の保険の給付を想定せず、貯金から支払いました。自賠責保険だけではカバーできない修理費や賠償・自身の治療費にどう備えるか考えることが大切です。";
+    }
+    showScreen("resultScreen");
+}
+
+function showEnding(){
+    document.body.classList.remove("dark","black");
+    document.body.style.background = "#f5f4ef";
+    const choiceText = storyChoice === "drive"
+      ? "あなたは<strong>車で遠出する</strong>選択をしました。お出かけの費用に加え、事故による車両修理の自己負担が発生しました。"
+      : "あなたは<strong>近場で過ごす</strong>選択をしました。遠出は控えましたが、日常の移動中の事故で予想外の出費が発生しました。";
+    document.getElementById("reflectionChoice").innerHTML = choiceText;
+    const dailySummary = dailyChoiceRecords.map(function(record){
+        return record.scene + "「" + record.choice + "」： " + record.result +
+          "（−¥" + record.cost.toLocaleString() + "）";
+    }).join("\n");
+    document.getElementById("reflectionMoney").innerText =
+        "日常の4つの安全に関する選択：\n" + dailySummary +
+        "\n\n今回の結果：" + (insuranceChoice ? "自動車・傷害保険に加入していた場合" : "任意の保険に加入していない場合") +
+        "、残金は ¥" + finalMoney.toLocaleString() +
+        " でした。金額は体験用の仮定であり、実際の保障や支出とは異なります。";
+    showScreen("endingScreen");
+}
+
+</script>
+
+</body>
+</html>
